@@ -43,7 +43,10 @@ function drawRow(parent,row) {
     add(box,'small',name)
     add(box,'p',award?.lines.join('\n') ?? 'Not listed')
   }
-  const question = add(body,'p','Could you confirm the change to ' + row.name + ' (original offer: ' + amount(row.before) + ', revised offer: ' + amount(row.after) + ') and explain how it affects my aid?')
+  const description = award => award ? amount(award) + ' (' + award.status + ')' : 'not listed'
+  const question = add(body, 'p', 'Could you confirm my ' + row.name +
+    ' for this term? The original offer shows ' + description(row.before) +
+    ' and the revision shows ' + description(row.after) + '. How does this affect my aid?')
   const button = add(body,'button','Copy question')
   button.onclick = async () => {
     try {
@@ -85,7 +88,9 @@ function showReport() {
     window.scrollTo(0,0)
   } catch (problem) {
     error.textContent = problem.message
-    error.scrollIntoView({block:'nearest'})
+    setTimeout(() => {
+      if (report.hidden && error.textContent) error.scrollIntoView({block:'nearest'})
+    }, 400)
   }
 }
 function update() {
