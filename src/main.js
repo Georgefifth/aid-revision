@@ -64,7 +64,9 @@ function showReport() {
     const grants = rows.filter(row => row.kind === 'Grants')
     const total = grants.reduce((sum,row) => sum + row.delta,0)
     const unmatched = rows.some(row => !row.before || !row.after)
-    const heading = get('#report h1')
+    const heading = document.createElement('h1')
+    heading.tabIndex = -1
+    get('#result-title').replaceChildren(heading)
     heading.textContent = unmatched ? 'Check missing or renamed awards' : !grants.length ? 'No grants listed' : total === 0 ? 'Grant total unchanged' :
       money(Math.abs(total)) + (total < 0 ? ' less' : ' more') + ' in grants'
     get('#context').textContent = original.value === sample[0] && revised.value === sample[1] ? 'Example comparison' : 'Your comparison'
@@ -112,5 +114,6 @@ get('#example').onclick = () => {
 get('#edit').onclick = () => {
   report.before(entry)
   report.hidden = true
+  get('#result-title').replaceChildren()
   original.focus()
 }

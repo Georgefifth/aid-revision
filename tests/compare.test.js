@@ -21,3 +21,14 @@ test('separates borrowing and calculates integer cents', () => {
   assert.equal(row.kind,'Loans')
   assert.equal(row.delta,9951)
 })
+
+test('missing and renamed funds require review', () => {
+  const rows = compare('Campus Grant $500', 'University Grant $500')
+  assert.deepEqual(rows.map(row => row.status), ['Missing from revision', 'New listing'])
+})
+
+test('a status-only update leaves the award amount intact', () => {
+  const [row] = compare('Federal Pell Grant (estimated) $3,200', 'Pell Grant $3,200 actual')
+  assert.equal(row.delta, 0)
+  assert.equal(row.status, 'Status changed')
+})
