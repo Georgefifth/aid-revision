@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aid Revision · Compare financial aid offers</title>
+<script type="module" src="/src/main.js"></script>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><i data-lucide="layers-2"></i>Aid Revision</div><span class="privacy"><i data-lucide="lock-keyhole"></i>Stays on this device</span></div></header>
+<main>
+<section id="entry">
+<div class="top">
+<div><h1>What changed in your aid?</h1>
+<p>Compare two financial aid offers from the same school and term.</p></div>
+<button id="example"><i data-lucide="file-search"></i>Try an example</button>
+</div>
+<form autocomplete="off">
+<div class="pair">
+<label><span><i data-lucide="file-text"></i>Original offer</span>
+<textarea required maxlength="10000" spellcheck="false" aria-label="Original offer" placeholder="Example: Pell Grant estimated $3,200&#10;Campus Grant $1,000"></textarea></label>
+<label><span><i data-lucide="file-pen-line"></i>Revised offer</span>
+<textarea required maxlength="10000" spellcheck="false" aria-label="Revised offer" placeholder="Example: Pell Grant actual $3,200&#10;Campus Grant $700"></textarea></label>
+</div>
+<div class="hint"><p>Paste one award and dollar amount per line. Leave out totals and personal details.</p><button type="reset" class="quiet">Clear</button></div>
+<p id="error" role="alert"></p>
+<div class="actions"><label><input type="checkbox" required> Both offers cover the same school and term.</label>
+<button class="primary" disabled>Compare offers<i data-lucide="arrow-right"></i></button></div>
+</form>
+</section>
+<section id="report" hidden>
+<div class="top"><div><b id="context"></b><h1 tabindex="-1"></h1></div><button id="edit"><i data-lucide="pencil"></i>Edit offers</button></div>
+<p id="guidance"></p>
+<div id="groups"></div>
+<p>These amounts come from the letters. Confirm your balance and any missing or renamed awards with your school.</p>
+</section>
+</main>
+</body>
+</html>
